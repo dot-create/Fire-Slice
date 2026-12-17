@@ -251,7 +251,7 @@ Bot: [Resumes automated ordering]
 
 ## Architecture
 
-![System architecture — external interfaces, signed webhook, conversation engine, mobile web endpoints, authenticated kitchen and handoff, shared SQLite and outbound WhatsApp client](https://github.com/dot-create/Fire-Slice/raw/aac384b127b3c35b55dc0a0fc047a77b60eec1ec/assets/system-architecture.svg)
+![System architecture — external interfaces, signed webhook, conversation engine, mobile web endpoints, authenticated kitchen and handoff, shared SQLite and outbound WhatsApp client](https://github.com/dot-create/Fire-Slice/raw/44d723067f8f3324508815f743da1aeb870e81b8/assets/system-architecture.svg)
 
 A single Node.js process uses SQLite in write-ahead logging (WAL) mode to persist sessions, orders, web-order tokens and handoff conversations. The framework-free frontend and prepared SQL statements minimize dependency and infrastructure overhead. No Redis, separate message broker, ORM or frontend build step is required by the current design.
 
