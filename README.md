@@ -97,7 +97,7 @@ A separate handoff pane handles `HELP` requests and two-way staff replies while 
 
 Customers choose either conversational ordering inside WhatsApp or a mobile web form opened from a single-use link. Both paths converge on the same order management workflow.
 
-![Complete order flow — A1 guided chat, A2 free-text chat and Path B mobile web cart converge at validation, confirmation and kitchen fulfillment](https://github.com/dot-create/Fire-Slice/raw/99572c9d5440b8e3a9557a5a6af82bfb562e8d3d/assets/complete-order-flow.svg)
+![Complete order flow — A1 guided chat, A2 free-text chat and Path B mobile web cart converge at validation, confirmation and kitchen fulfillment](https://github.com/dot-create/Fire-Slice/raw/e1a67a76e43e51ab377f27fec838340d275967b6/assets/complete-order-flow.svg)
 
 ### Conversation examples
 
