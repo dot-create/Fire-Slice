@@ -97,7 +97,7 @@ A separate handoff pane handles `HELP` requests and two-way staff replies while 
 
 Customers choose either conversational ordering inside WhatsApp or a mobile web form opened from a single-use link. Both paths converge on the same order management workflow.
 
-![Complete order flow — A1 guided chat, A2 free-text chat and Path B mobile web cart converge at validation, confirmation and kitchen fulfillment](https://github.com/dot-create/Fire-Slice/raw/888a82d2e8f39e8d0cd8318c08e035ad2b9c999b/assets/complete-order-flow.svg)
+![Complete order flow — A1 guided chat, A2 free-text chat and Path B mobile web cart converge at validation, confirmation and kitchen fulfillment](https://github.com/dot-create/Fire-Slice/raw/99572c9d5440b8e3a9557a5a6af82bfb562e8d3d/assets/complete-order-flow.svg)
 
 ### Conversation examples
 
@@ -251,7 +251,7 @@ Bot: [Resumes automated ordering]
 
 ## Architecture
 
-![System architecture — external interfaces, signed webhook, conversation engine, mobile web endpoints, authenticated kitchen and handoff, shared SQLite and outbound WhatsApp client](https://github.com/dot-create/Fire-Slice/raw/0bcba91fee94140ac43ff059f168ab99fbbe6dfc/assets/system-architecture.svg)
+![System architecture — external interfaces, signed webhook, conversation engine, mobile web endpoints, authenticated kitchen and handoff, shared SQLite and outbound WhatsApp client](https://github.com/dot-create/Fire-Slice/raw/aac384b127b3c35b55dc0a0fc047a77b60eec1ec/assets/system-architecture.svg)
 
 A single Node.js process uses SQLite in write-ahead logging (WAL) mode to persist sessions, orders, web-order tokens and handoff conversations. The framework-free frontend and prepared SQL statements minimize dependency and infrastructure overhead. No Redis, separate message broker, ORM or frontend build step is required by the current design.
 
