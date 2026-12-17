@@ -13,7 +13,7 @@
 | Status | Feature-complete single-shop MVP; final production validation pending |
 | Quality assurance | 361 passing automated assertions across 50+ scenarios, as reported in project documentation |
 
-![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](https://github.com/dot-create/Fire-Slice/raw/4f85e0d944d3c88d4232cf4132b222a070a9aa2a/assets/product-workflow.svg)
+![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](https://github.com/dot-create/Fire-Slice/raw/8ef1560359a7debf892fb32177168ae9c9389f55/assets/product-workflow.svg)
 
 [Watch the demo](#product-demo) · [Chat ordering](#chat-ordering) · [Mobile web cart](#mobile-web-cart) · [Kitchen dashboard](#kitchen-dashboard) · [Order flow](#complete-order-flow) · [Architecture](#architecture) · [Testing](#testing-and-reliability)
 
