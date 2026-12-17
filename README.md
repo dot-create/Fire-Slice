@@ -13,7 +13,7 @@
 | Status | Feature-complete single-shop MVP; final production validation pending |
 | Quality assurance | 361 passing automated assertions across 50+ scenarios, as reported in project documentation |
 
-![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](https://github.com/dot-create/Fire-Slice/raw/8ef1560359a7debf892fb32177168ae9c9389f55/assets/product-workflow.svg)
+![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](https://github.com/dot-create/Fire-Slice/raw/423cc71b13dfb491051668c73ba91f1b4966081f/assets/product-workflow.svg)
 
 [Watch the demo](#product-demo) · [Chat ordering](#chat-ordering) · [Mobile web cart](#mobile-web-cart) · [Kitchen dashboard](#kitchen-dashboard) · [Order flow](#complete-order-flow) · [Architecture](#architecture) · [Testing](#testing-and-reliability)
 
@@ -44,7 +44,7 @@ The platform is designed to reduce manual order entry, simplify fulfillment and 
 
 ### Chat ordering
 
-![Illustrated guided and free-text WhatsApp conversations, converging on review, fulfillment, validation and confirmation](https://github.com/dot-create/Fire-Slice/raw/4f85e0d944d3c88d4232cf4132b222a070a9aa2a/assets/chat-ordering-workflow.svg)
+![Illustrated guided and free-text WhatsApp conversations, converging on review, fulfillment, validation and confirmation](https://github.com/dot-create/Fire-Slice/raw/423cc71b13dfb491051668c73ba91f1b4966081f/assets/chat-ordering-workflow.svg)
 
 Customers can order in the same WhatsApp conversation through two complementary paths. They share the same session, menu, cart and confirmation workflow; no separate customer app is required.
 
@@ -58,7 +58,7 @@ Both paths use authoritative menu prices, fulfillment rules and the same order c
 
 ### Mobile web cart
 
-![Illustrated web ordering: open WhatsApp link, select items and sizes, review delivery or pickup, submit for server-side validation and receive confirmation](https://github.com/dot-create/Fire-Slice/raw/4f85e0d944d3c88d4232cf4132b222a070a9aa2a/assets/mobile-web-cart-workflow.svg)
+![Illustrated web ordering: open WhatsApp link, select items and sizes, review delivery or pickup, submit for server-side validation and receive confirmation](https://github.com/dot-create/Fire-Slice/raw/423cc71b13dfb491051668c73ba91f1b4966081f/assets/mobile-web-cart-workflow.svg)
 
 The mobile form is an alternative to ordering through chat. A per-customer, single-use link expires after 24 hours; the customer selects items and sizes, reviews the live cart and provides fulfillment details. The server revalidates menu prices and delivery eligibility, applies token checks and confirms successful orders via WhatsApp. The dashboard receives orders through the same workflow.
 
@@ -66,7 +66,7 @@ The mobile form is an alternative to ordering through chat. A per-customer, sing
 
 #### Kitchen dashboard
 
-![Illustrated kitchen dashboard workflow: new order, preparing, done, WhatsApp notifications and two-way human handoff](https://github.com/dot-create/Fire-Slice/raw/4f85e0d944d3c88d4232cf4132b222a070a9aa2a/assets/kitchen-dashboard-workflow.svg)
+![Illustrated kitchen dashboard workflow: new order, preparing, done, WhatsApp notifications and two-way human handoff](https://github.com/dot-create/Fire-Slice/raw/423cc71b13dfb491051668c73ba91f1b4966081f/assets/kitchen-dashboard-workflow.svg)
 
 - Authenticated browser-based kitchen dashboard with periodic refresh and a clear order-state workflow: **new → preparing → done**.
 - One-click status transitions with corresponding WhatsApp notifications.
