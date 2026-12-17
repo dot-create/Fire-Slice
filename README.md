@@ -13,7 +13,7 @@
 | Status | Feature-complete single-shop MVP; final production validation pending |
 | Quality assurance | 361 passing automated assertions across 50+ scenarios, as reported in project documentation |
 
-![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](https://github.com/dot-create/Fire-Slice/raw/423cc71b13dfb491051668c73ba91f1b4966081f/assets/product-workflow.svg)
+![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](https://github.com/dot-create/Fire-Slice/raw/a4aa58445cbea6c859622f98d86132b583a3bb7b/assets/product-workflow.svg)
 
 [Watch the demo](#product-demo) · [Chat ordering](#chat-ordering) · [Mobile web cart](#mobile-web-cart) · [Kitchen dashboard](#kitchen-dashboard) · [Order flow](#complete-order-flow) · [Architecture](#architecture) · [Testing](#testing-and-reliability)
 
@@ -65,20 +65,33 @@ The free-text parser is rule-based, not LLM-powered. Optional location pins, ret
 
 ### Mobile web cart
 
-![Illustrated web ordering: open WhatsApp link, select items and sizes, review delivery or pickup, submit for server-side validation and receive confirmation](https://github.com/dot-create/Fire-Slice/raw/423cc71b13dfb491051668c73ba91f1b4966081f/assets/mobile-web-cart-workflow.svg)
+![Path B — mobile checkout from WhatsApp link to order #43 confirmation](https://github.com/dot-create/Fire-Slice/raw/7643e960604a8ac0d0cbf776f416b0202d00bd42/assets/mobile-web-cart-workflow.svg)
 
-The mobile form is an alternative to ordering through chat. A per-customer, single-use link expires after 24 hours; the customer selects items and sizes, reviews the live cart and provides fulfillment details. The server revalidates menu prices and delivery eligibility, applies token checks and confirms successful orders via WhatsApp. The dashboard receives orders through the same workflow.
+**Path B — from WhatsApp to web checkout.** The customer receives a tokenized link, builds a live cart, enters pickup or delivery details and submits the order. The server checks token validity, authoritative menu prices and delivery eligibility. On success, it records the order, consumes the single-use link and sends a WhatsApp confirmation; the order appears in the kitchen dashboard. The illustration uses the same example as [Path B below](#conversation-examples).
+
+| Checkout control | Behavior |
+| --- | --- |
+| Access | Per-customer single-use link, valid for 24 hours |
+| Cart | Item, size and quantity selection; reactive totals |
+| Fulfillment | Pickup or delivery, with optional location pin |
+| Submission | Server-side revalidation, rate limiting and conditional token claim |
+| Outcome | WhatsApp confirmation and a new kitchen order, or an error if validation fails |
 
 ### Restaurant operations
 
 #### Kitchen dashboard
 
-![Illustrated kitchen dashboard workflow: new order, preparing, done, WhatsApp notifications and two-way human handoff](https://github.com/dot-create/Fire-Slice/raw/423cc71b13dfb491051668c73ba91f1b4966081f/assets/kitchen-dashboard-workflow.svg)
+![Kitchen dashboard — order #42 from New to Preparing to Done, plus separate human handoff](https://github.com/dot-create/Fire-Slice/raw/e01dd4a5fe3a55886b4b80f824f6793f066747c6/assets/kitchen-dashboard-workflow.svg)
 
-- Authenticated browser-based kitchen dashboard with periodic refresh and a clear order-state workflow: **new → preparing → done**.
-- One-click status transitions with corresponding WhatsApp notifications.
-- Separate two-way customer support handoff, allowing staff to respond without automated conversation interference.
-- Map links for delivery orders with shared coordinates.
+The kitchen dashboard is the shared operational view for chat and web orders. Staff authenticate using HTTP Basic auth; the interface polls for updates every five seconds.
+
+| Order state | Staff action | Customer experience |
+| --- | --- | --- |
+| `new` | Review newly confirmed order and delivery details | Confirmation received when the order is placed |
+| `preparing` | Start preparing | Automatic preparation notification |
+| `done` | Mark order done | Automatic fulfillment update (e.g. on its way for delivery) |
+
+A separate handoff pane handles `HELP` requests and two-way staff replies while automated conversation is paused. `MENU` lets the customer resume ordering. For delivery orders with shared coordinates, staff can open a map link.
 
 ## Complete order flow
 
@@ -94,14 +107,16 @@ flowchart TD
     C -->|Web| E[Mobile cart via single-use link]
     D --> F[Review cart and fulfillment details]
     T --> F
-    E --> F
-    F --> G[Validate items, delivery eligibility and totals]
-    G --> H{Confirm order}
+    F --> H{Confirm chat order}
     H -->|Edit| F
-    H -->|Confirm| I[Save order and send confirmation]
+    H -->|Confirm| G[Validate order: menu, delivery rules and totals]
+    E --> V[Review cart and submit web order]
+    V --> X[Validate single-use token]
+    X --> G
+    G --> I[Save order and send confirmation]
     I --> J[Kitchen dashboard: new]
     J --> K[Preparing]
-    K --> L[Done or out for delivery]
+    K --> L[Done]
     K --> M[WhatsApp status notification]
     L --> N[WhatsApp fulfillment notification]
 ```
@@ -265,17 +280,28 @@ flowchart TD
     C --> D[Deduplication and per-customer serialization]
     D --> E[Deterministic conversation engine]
     E --> F[(SQLite WAL)]
-    A --> G[Tokenized mobile web ordering]
-    G --> H[Server-side order validation]
+    A --> G[Mobile web cart via tokenized link]
+    G --> H[Token checks and server-side order validation]
     H --> F
-    F --> I[Kitchen dashboard]
+    H --> K[Resilient WhatsApp client]
+    F <--> I[Authenticated kitchen dashboard]
     I --> J[Order status and human handoff]
-    J --> K[Resilient WhatsApp client]
+    J --> K
     E --> K
     K --> B
 ```
 
 A single Node.js process uses SQLite in write-ahead logging (WAL) mode to persist sessions, orders, web-order tokens and handoff conversations. The framework-free frontend and prepared SQL statements minimize dependency and infrastructure overhead. No Redis, separate message broker, ORM or frontend build step is required by the current design.
+
+| Component | Responsibility |
+| --- | --- |
+| Express webhook | Verify HMAC-SHA256 signatures and route incoming events |
+| Conversation engine | Maintain per-customer session state, parse intent and generate responses |
+| Web order form | Collect cart and fulfillment details; enforce token expiry, rate limits and menu validation |
+| SQLite | Persist sessions, orders, order tokens and staff handoff messages |
+| Kitchen interface | Poll orders, transition statuses and manage human support |
+| WhatsApp client | Send confirmations and notifications with timeouts, fallback handling and per-recipient backoff |
+
 
 ## Engineering decisions
 
@@ -312,15 +338,9 @@ Coverage includes:
 
 The harness is designed to run without live external service calls. These figures are reported in the supplied project documentation; they have not been independently rerun for this showcase. Production-number end-to-end tests, failure recovery, capacity testing and deployment checks remain important before a customer-facing rollout.
 
-## Business value
+## Product value
 
-- Provides a direct ordering channel without marketplace commissions on directly placed orders.
-- Reduces manual transcription and coordination through guided ordering and a centralized kitchen workflow.
-- Retains direct customer communication and repeat-ordering opportunities.
-- Offers a low-friction mobile web alternative designed to reduce conversational message exchanges.
-- Minimizes infrastructure and external API dependencies without paid mapping or LLM inference requirements.
-
-These are product design benefits; realized improvements depend on live deployment and customer usage.
+The three ordering paths feed one operational workflow: fewer manual order-entry steps, direct repeat-customer communication and centralized fulfillment. The mobile cart offers a shorter conversational path, while the deterministic parser and distance calculation avoid paid LLM or mapping APIs. These are design benefits, not measured production outcomes.
 
 ## Technology stack
 
@@ -339,11 +359,14 @@ These are product design benefits; realized improvements depend on live deployme
 
 ## Roadmap
 
+**Near-term production readiness:** complete live-number acceptance tests, secure deployment, backup and restore drills, monitoring and capacity benchmarks.
+
+**Future enhancements:**
+
 - Operational analytics: order volume, average order value, repeat-customer rate and popular items.
 - Kitchen ticket printing using ESC/POS-compatible hardware.
 - Multi-tenant support: tenant-scoped data, isolated authorization, shop configuration, webhook routing and migrations.
 - Localization and expanded Roman Urdu ordering support.
-- Production readiness: complete live-number acceptance tests, secure deployment, backup and restore drills, monitoring and capacity benchmarks.
 
 ## Scope and confidentiality
 
