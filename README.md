@@ -15,7 +15,7 @@
 
 ![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](assets/product-workflow.svg)
 
-[Watch the demo](#product-demo) · [Chat ordering](#chat-ordering) · [Order flow](#complete-order-flow) · [Architecture](#architecture) · [Testing](#testing-and-reliability)
+[Watch the demo](#product-demo) · [Chat ordering](#chat-ordering) · [Mobile web cart](#mobile-web-cart) · [Kitchen dashboard](#kitchen-dashboard) · [Order flow](#complete-order-flow) · [Architecture](#architecture) · [Testing](#testing-and-reliability)
 
 ## Product demo
 
@@ -44,6 +44,8 @@ The platform is designed to reduce manual order entry, simplify fulfillment and 
 
 ### Chat ordering
 
+![Illustrated guided and free-text WhatsApp conversations, converging on review, fulfillment, validation and confirmation](assets/chat-ordering-workflow.svg)
+
 Customers can order in the same WhatsApp conversation through two complementary paths. They share the same session, menu, cart and confirmation workflow; no separate customer app is required.
 
 | Guided ordering | Free-text ordering |
@@ -54,7 +56,17 @@ Customers can order in the same WhatsApp conversation through two complementary 
 
 Both paths use authoritative menu prices, fulfillment rules and the same order confirmation process. Optional delivery location pins, returning-customer shortcuts, order updates and staff handoff remain available where applicable. Free-text ordering is rule-based rather than LLM-powered; it is not unrestricted natural-language understanding.
 
+### Mobile web cart
+
+![Illustrated web ordering: open WhatsApp link, select items and sizes, review delivery or pickup, submit for server-side validation and receive confirmation](assets/mobile-web-cart-workflow.svg)
+
+The mobile form is an alternative to ordering through chat. A per-customer, single-use link expires after 24 hours; the customer selects items and sizes, reviews the live cart and provides fulfillment details. The server revalidates menu prices and delivery eligibility, applies token checks and confirms successful orders via WhatsApp. The dashboard receives orders through the same workflow.
+
 ### Restaurant operations
+
+#### Kitchen dashboard
+
+![Illustrated kitchen dashboard workflow: new order, preparing, done, WhatsApp notifications and two-way human handoff](assets/kitchen-dashboard-workflow.svg)
 
 - Authenticated browser-based kitchen dashboard with periodic refresh and a clear order-state workflow: **new → preparing → done**.
 - One-click status transitions with corresponding WhatsApp notifications.
