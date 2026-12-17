@@ -44,21 +44,24 @@ The platform is designed to reduce manual order entry, simplify fulfillment and 
 
 ### Chat ordering
 
-Each illustration below follows its corresponding [conversation example](#conversation-examples) message by message. Bracketed annotations describe UI actions or internal processing, rather than additional live messages.
+Customers can order within the same WhatsApp conversation through two complementary paths. Both share the same session, authoritative menu, cart, fulfillment rules and confirmation process.
 
-![Path A1 — complete guided WhatsApp ordering conversation](https://github.com/dot-create/Fire-Slice/raw/a5ed557ae4f0af118c33911936c9d45c36c895f7/assets/chat-ordering-workflow.svg)
+| Path | Input method | Illustrated exchanges |
+| --- | --- | --- |
+| **[A1 — Guided ordering](#path-a1--guided-ordering)** | Step-by-step menu, size, quantity and fulfillment prompts | 9 customer/bot exchanges |
+| **[A2 — Free-text ordering](#path-a2--free-text-ordering)** | One natural-language order with supported details extracted by a deterministic parser; prompts for missing information | 5 customer/bot exchanges |
 
-![Path A2 — complete free-text WhatsApp ordering conversation](https://github.com/dot-create/Fire-Slice/raw/a5ed557ae4f0af118c33911936c9d45c36c895f7/assets/chat-ordering-free-text.svg)
+The following illustrations reproduce the documented [conversation examples](#conversation-examples) using the same item, quantity, pricing and order IDs. Brackets denote UI actions or internal processing, not additional customer messages. The exchange counts describe these examples, not a universal message count.
 
-Customers can order in the same WhatsApp conversation through two complementary paths. They share the same session, menu, cart and confirmation workflow; no separate customer app is required.
+#### Path A1 — Guided ordering
 
-| Guided ordering | Free-text ordering |
-| --- | --- |
-| **Best for:** first-time customers or anyone who prefers step-by-step choices. | **Best for:** customers who already know what they want. |
-| Choose a menu item, select a size and specify quantity using prompts and available interactive buttons. | Type an order in natural language, for example `2 large pepperoni pizzas`. |
-| Review the cart, provide name and pickup/delivery details, then confirm. | The deterministic parser extracts supported order details and the bot prompts for any remaining required information before review and confirmation. |
+![Path A1 — complete guided WhatsApp ordering conversation](https://github.com/dot-create/Fire-Slice/raw/00f5a0d9c18c76bea8f7729458ed3d38355049ca/assets/chat-ordering-workflow.svg)
 
-Both paths use authoritative menu prices, fulfillment rules and the same order confirmation process. Optional delivery location pins, returning-customer shortcuts, order updates and staff handoff remain available where applicable. Free-text ordering is rule-based rather than LLM-powered; it is not unrestricted natural-language understanding.
+#### Path A2 — Free-text ordering
+
+![Path A2 — complete free-text WhatsApp ordering conversation](https://github.com/dot-create/Fire-Slice/raw/00f5a0d9c18c76bea8f7729458ed3d38355049ca/assets/chat-ordering-free-text.svg)
+
+The free-text parser is rule-based, not LLM-powered. Optional location pins, returning-customer shortcuts, order updates and staff handoff are available where applicable.
 
 ### Mobile web cart
 
