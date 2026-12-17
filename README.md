@@ -44,7 +44,11 @@ The platform is designed to reduce manual order entry, simplify fulfillment and 
 
 ### Chat ordering
 
-![Complete illustrative Path A1 and A2 conversations: welcome menu, guided or free-text ordering, cart review, customer and delivery details, optional location pin, order summary and confirmation](https://github.com/dot-create/Fire-Slice/raw/b651f1848c121064781d7bace18c0d0307b9541e/assets/chat-ordering-workflow.svg)
+Each illustration below follows its corresponding [conversation example](#conversation-examples) message by message. Bracketed annotations describe UI actions or internal processing, rather than additional live messages.
+
+![Path A1 — complete guided WhatsApp ordering conversation](https://github.com/dot-create/Fire-Slice/raw/a5ed557ae4f0af118c33911936c9d45c36c895f7/assets/chat-ordering-workflow.svg)
+
+![Path A2 — complete free-text WhatsApp ordering conversation](https://github.com/dot-create/Fire-Slice/raw/a5ed557ae4f0af118c33911936c9d45c36c895f7/assets/chat-ordering-free-text.svg)
 
 Customers can order in the same WhatsApp conversation through two complementary paths. They share the same session, menu, cart and confirmation workflow; no separate customer app is required.
 
