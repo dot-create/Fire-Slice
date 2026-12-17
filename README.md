@@ -13,6 +13,10 @@
 | Status | Feature-complete single-shop MVP; final production validation pending |
 | Quality assurance | 361 passing automated assertions across 50+ scenarios, as reported in project documentation |
 
+![Slice & Fire product workflow: guided chat or mobile web cart, validated order, kitchen dashboard and WhatsApp updates](assets/product-workflow.svg)
+
+[Watch the demo](#product-demo) · [Order flow](#complete-order-flow) · [Architecture](#architecture) · [Testing](#testing-and-reliability)
+
 ## Product demo
 
 Watch the original product walkthrough, presented in a compressed playback copy for GitHub's inline video player. The full-resolution original is preserved separately in the profile repository to maintain the existing download link.
