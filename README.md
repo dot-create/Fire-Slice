@@ -13,9 +13,9 @@
 | Status | Feature-complete single-shop MVP; final production validation pending |
 | Quality assurance | 361 passing automated assertions across 50+ scenarios, as reported in project documentation |
 
-![Slice & Fire product workflow: guided chat or mobile web cart, validated order, kitchen dashboard and WhatsApp updates](assets/product-workflow.svg)
+![Slice & Fire product workflow: guided chat, free-text chat, or mobile web cart converge on order validation, kitchen dashboard and WhatsApp updates](assets/product-workflow.svg)
 
-[Watch the demo](#product-demo) · [Order flow](#complete-order-flow) · [Architecture](#architecture) · [Testing](#testing-and-reliability)
+[Watch the demo](#product-demo) · [Chat ordering](#chat-ordering) · [Order flow](#complete-order-flow) · [Architecture](#architecture) · [Testing](#testing-and-reliability)
 
 ## Product demo
 
@@ -42,6 +42,18 @@ The platform is designed to reduce manual order entry, simplify fulfillment and 
 - Mobile-first web cart accessed from a tokenized WhatsApp link, with server-side menu validation.
 - Automated order-status notifications and the option to request human assistance.
 
+### Chat ordering
+
+Customers can order in the same WhatsApp conversation through two complementary paths. They share the same session, menu, cart and confirmation workflow; no separate customer app is required.
+
+| Guided ordering | Free-text ordering |
+| --- | --- |
+| **Best for:** first-time customers or anyone who prefers step-by-step choices. | **Best for:** customers who already know what they want. |
+| Choose a menu item, select a size and specify quantity using prompts and available interactive buttons. | Type an order in natural language, for example `2 large pepperoni pizzas`. |
+| Review the cart, provide name and pickup/delivery details, then confirm. | The deterministic parser extracts supported order details and the bot prompts for any remaining required information before review and confirmation. |
+
+Both paths use authoritative menu prices, fulfillment rules and the same order confirmation process. Optional delivery location pins, returning-customer shortcuts, order updates and staff handoff remain available where applicable. Free-text ordering is rule-based rather than LLM-powered; it is not unrestricted natural-language understanding.
+
 ### Restaurant operations
 
 - Authenticated browser-based kitchen dashboard with periodic refresh and a clear order-state workflow: **new → preparing → done**.
@@ -57,9 +69,12 @@ Customers choose either conversational ordering inside WhatsApp or a mobile web 
 flowchart TD
     A[Customer messages restaurant] --> B[Interactive menu and optional ordering link]
     B --> C{Ordering channel}
-    C -->|WhatsApp| D[Guided or free-text item selection]
+    C -->|WhatsApp| W{Chat ordering}
+    W -->|Guided| D[Choose item, size and quantity using prompts]
+    W -->|Free-text| T[Parse supported order details and prompt for missing fields]
     C -->|Web| E[Mobile cart via single-use link]
     D --> F[Review cart and fulfillment details]
+    T --> F
     E --> F
     F --> G[Validate items, delivery eligibility and totals]
     G --> H{Confirm order}
@@ -77,7 +92,7 @@ flowchart TD
 The following are illustrative, sanitized examples based on the documented workflow, not live customer transcripts. Menu names, prices, delivery locations and order IDs are examples only.
 
 <details>
-<summary><strong>Path A — conversational ordering in WhatsApp</strong></summary>
+<summary><strong>Path A1 — guided WhatsApp ordering</strong></summary>
 
 ```text
 Customer: Hi
@@ -85,7 +100,11 @@ Bot: Welcome to Slice & Fire!
      [Menu image + Pizzas / Sides & Drinks]
      Order here in WhatsApp or open the mobile ordering form.
 
-Customer: 2 large pepperoni pizzas
+Customer: Pepperoni pizza
+Bot: Select a pizza size.
+     [Small] [Medium] [Large]
+
+Customer: 2 large
 Bot: Added 2 × Large Pepperoni ($20 each).
      Running total: $40
      [Add more] [Review]
@@ -114,6 +133,42 @@ Bot: Order summary
 Customer: [Confirm]
 Bot: Order #42 confirmed. We'll keep you updated!
 ```
+
+</details>
+
+<details>
+<summary><strong>Path A2 — free-text WhatsApp ordering</strong></summary>
+
+```text
+Customer: Hi
+Bot: Welcome to Slice & Fire!
+     [Menu image + grouped menu]
+
+Customer: 2 large pepperoni pizzas for delivery to
+          Example Street, Demo City. I'm Alex.
+
+Bot: [Parses supported item, quantity, size and fulfillment details.
+      Prompts for any required information it could not extract.]
+     Cart: 2 × Large Pepperoni ($20 each)
+     [Add more] [Review]
+
+Customer: [Review]
+Bot: [Checks any remaining delivery details]
+     Share a location pin for distance-based delivery pricing.
+     [Share location] [Skip]
+
+Customer: [Shares example location pin]
+Bot: Order summary
+     2 × Large Pepperoni: $40
+     Delivery: Free (within configured delivery zone)
+     Total: $40
+     [Edit] [Confirm]
+
+Customer: [Confirm]
+Bot: Order #45 confirmed. We'll keep you updated!
+```
+
+The exact prompts depend on which details the deterministic parser recognizes and the active conversation state. This example illustrates the intended shortcut rather than a recorded production transcript.
 
 </details>
 
