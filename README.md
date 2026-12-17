@@ -97,29 +97,7 @@ A separate handoff pane handles `HELP` requests and two-way staff replies while 
 
 Customers choose either conversational ordering inside WhatsApp or a mobile web form opened from a single-use link. Both paths converge on the same order management workflow.
 
-```mermaid
-flowchart TD
-    A[Customer messages restaurant] --> B[Interactive menu and optional ordering link]
-    B --> C{Ordering channel}
-    C -->|WhatsApp| W{Chat ordering}
-    W -->|Guided| D[Choose item, size and quantity using prompts]
-    W -->|Free-text| T[Parse supported order details and prompt for missing fields]
-    C -->|Web| E[Mobile cart via single-use link]
-    D --> F[Review cart and fulfillment details]
-    T --> F
-    F --> H{Confirm chat order}
-    H -->|Edit| F
-    H -->|Confirm| G[Validate order: menu, delivery rules and totals]
-    E --> V[Review cart and submit web order]
-    V --> X[Validate single-use token]
-    X --> G
-    G --> I[Save order and send confirmation]
-    I --> J[Kitchen dashboard: new]
-    J --> K[Preparing]
-    K --> L[Done]
-    K --> M[WhatsApp status notification]
-    L --> N[WhatsApp fulfillment notification]
-```
+![Complete order flow — A1 guided chat, A2 free-text chat and Path B mobile web cart converge at validation, confirmation and kitchen fulfillment](https://github.com/dot-create/Fire-Slice/raw/4ad6fb4089a4aa77228aebe6eed5b7cf780ddcda/assets/complete-order-flow.svg)
 
 ### Conversation examples
 
@@ -273,23 +251,7 @@ Bot: [Resumes automated ordering]
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A[Customer on WhatsApp] --> B[WhatsApp Cloud API]
-    B --> C[Express webhook signature verification]
-    C --> D[Deduplication and per-customer serialization]
-    D --> E[Deterministic conversation engine]
-    E --> F[(SQLite WAL)]
-    A --> G[Mobile web cart via tokenized link]
-    G --> H[Token checks and server-side order validation]
-    H --> F
-    H --> K[Resilient WhatsApp client]
-    F <--> I[Authenticated kitchen dashboard]
-    I --> J[Order status and human handoff]
-    J --> K
-    E --> K
-    K --> B
-```
+![System architecture — external interfaces, signed webhook, conversation engine, mobile web endpoints, authenticated kitchen and handoff, shared SQLite and outbound WhatsApp client](https://github.com/dot-create/Fire-Slice/raw/6743f979a2a32d999aeb0b1738c7978b8c2aa9c0/assets/system-architecture.svg)
 
 A single Node.js process uses SQLite in write-ahead logging (WAL) mode to persist sessions, orders, web-order tokens and handoff conversations. The framework-free frontend and prepared SQL statements minimize dependency and infrastructure overhead. No Redis, separate message broker, ORM or frontend build step is required by the current design.
 
